@@ -129,6 +129,18 @@ blockquote{color:#433128;font-size:clamp(21px,5.5vw,27px);line-height:1.78}
 .next:focus-visible,.map-button:focus-visible,.restart:focus-visible,.controls button:focus-visible,.dot:focus-visible{outline:2px solid #96754f;outline-offset:4px}
 @media(max-height:740px){.invite{height:96svh;padding-top:12px;padding-bottom:12px}.panel{padding:17px 18px}.panel h2{font-size:clamp(32px,8vw,40px)}blockquote{font-size:21px;line-height:1.62}.countdown-wrap{margin-top:8px}.hero-copy{margin-top:2vh}.hero .tap-cue{bottom:50px}}
 
+/* Let the blessing breathe inside the invitation frame instead of nesting a small card. */
+.verse{padding:0}
+.verse .panel{width:100%;height:100%;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(38px,8vh,72px) clamp(26px,7vw,58px) clamp(72px,13vh,112px);border:0;border-radius:0;background:linear-gradient(155deg,rgba(255,250,242,.88),rgba(248,240,229,.84));box-shadow:none;backdrop-filter:none}
+.verse .eyebrow{margin:0 0 22px;font-size:clamp(10px,2.7vw,12px);letter-spacing:.09em}
+.verse .small-ornament{font-size:23px;margin:0 auto 18px}
+.verse blockquote{width:100%;max-width:470px;font-size:clamp(23px,5.6vw,31px);line-height:1.9;color:#39291f}
+.verse .reference{margin:20px 0;color:#73583c;font-size:10px;letter-spacing:.14em}
+.verse .rule{width:100%;max-width:430px}
+.verse .translation{margin:22px 0 0;font-size:clamp(18px,4.7vw,22px);color:#594536}
+.verse .tap-cue{bottom:26px;padding:10px 17px;border:1px solid rgba(126,96,62,.28);border-radius:999px;background:rgba(255,250,242,.88);color:#49372d;font-size:9px;opacity:1;letter-spacing:.16em}
+@media(max-height:740px){.verse .panel{padding:28px 24px 66px}.verse .eyebrow{margin-bottom:15px}.verse .small-ornament{margin-bottom:12px}.verse blockquote{font-size:22px;line-height:1.72}.verse .reference{margin:14px 0}.verse .translation{margin-top:16px}.verse .tap-cue{bottom:18px}}
+
 /* One shared, softly blurred photograph carries through every slide. */
 html,body{direction:ltr}
 body{font-family:'Manrope',sans-serif;background:#1d1714}
