@@ -8,7 +8,7 @@
   <title>كريم &amp; ندى — دعوة فرح</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -44,22 +44,32 @@
           <h2>ندعوكم لمشاركتنا<br>فرحة العمر</h2>
           <div class="names">كريم <i>♡</i> ندى</div>
           <p class="invitation-copy">وجودكم بيننا يكمّل فرحتنا<br>ويجعل ليلتنا أجمل</p>
-          <div class="date-box"><span class="date-icon">◷</span><div><small>الموعد</small><strong>يُضاف تاريخ ووقت الفرح</strong></div></div>
+          <div class="date-box"><span class="date-icon">◷</span><div><small>موعد فرحتنا</small><strong>الخميس، ٢٤ ديسمبر ٢٠٢٦ · ٧:٠٠ مساءً</strong></div></div>
+          <div class="countdown-wrap">
+            <p class="countdown-title">باقي على أجمل ليلة</p>
+            <div class="countdown" id="countdown" role="timer" aria-label="الوقت المتبقي حتى موعد الفرح">
+              <div><strong id="days">٠٠</strong><span>يوم</span></div><i>:</i>
+              <div><strong id="hours">٠٠</strong><span>ساعة</span></div><i>:</i>
+              <div><strong id="minutes">٠٠</strong><span>دقيقة</span></div><i>:</i>
+              <div><strong id="seconds">٠٠</strong><span>ثانية</span></div>
+            </div>
+          </div>
         </div>
       </article>
       <article class="slide venue" data-index="3">
         <div class="panel">
-          <p class="eyebrow">في انتظاركم</p><span class="small-ornament">✦</span>
+          <p class="eyebrow">احفظوا الموقع</p><span class="small-ornament">✦</span>
+          <div class="map-art" aria-hidden="true"><span class="map-road road-one"></span><span class="map-road road-two"></span><span class="map-road road-three"></span><span class="map-pin">⌖</span><span class="map-sparkle sparkle-one">✦</span><span class="map-sparkle sparkle-two">✧</span></div>
           <h2>نلتقي على الفرح</h2>
-          <p class="venue-name">مكان الاحتفال</p>
-          <p class="venue-copy">اضغطوا هنا لفتح موقع القاعة<br>على خرائط Google</p>
-          <a class="map-button" href="https://maps.app.goo.gl/1naAK3LeX9Edkv8u7?g_st=iw" target="_blank" rel="noopener">افتح الموقع <span>↗</span></a>
+          <p class="venue-name">قاعة الاحتفال</p>
+          <p class="venue-copy">اضغطوا لفتح الموقع مباشرةً<br>على خرائط Google</p>
+          <a class="map-button" href="https://maps.app.goo.gl/1naAK3LeX9Edkv8u7?g_st=iw" target="_blank" rel="noopener">الموقع على الخريطة <span>↗</span></a>
           <p class="closing">فرحتنا تكمل بوجودكم</p>
           <button class="restart" data-slide="0">↺ &nbsp; من البداية</button>
         </div>
       </article>
     </section>
-    <footer class="controls"><button id="prev" aria-label="الشريحة السابقة">←</button><span id="count">٠١ <i>/</i> ٠٤</span><button id="next" aria-label="الشريحة التالية">→</button></footer>
+    <footer class="controls"><button id="prev" aria-label="الشريحة السابقة">←</button><span id="slide-count">٠١ <i>/</i> ٠٤</span><button id="next" aria-label="الشريحة التالية">→</button></footer>
   </main>
   <script src="script.js"></script>
 </body>
