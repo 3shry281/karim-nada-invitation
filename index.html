@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#251c19">
+  <meta name="description" content="دعوة فرح كريم وندى">
+  <title>كريم &amp; ندى — دعوة فرح</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="invite">
+    <header class="topbar"><span class="monogram">ك <i>✦</i> ن</span><span class="edition">بداية حكاية</span></header>
+    <nav class="progress" aria-label="التنقل بين الشرائح">
+      <button class="dot active" aria-label="المقدمة" data-slide="0"></button><button class="dot" aria-label="الآية" data-slide="1"></button><button class="dot" aria-label="الدعوة" data-slide="2"></button><button class="dot" aria-label="المكان" data-slide="3"></button>
+    </nav>
+    <section class="slides" id="slides">
+      <article class="slide hero active" data-index="0">
+        <div class="hero-copy">
+          <p class="eyebrow">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
+          <span class="ornament">❧</span>
+          <h1>كريم <span>&amp;</span> ندى</h1>
+          <p class="subtitle">يسعدنا أن نشارككم أجمل بداية</p>
+          <button class="next" data-next>اكتشفوا دعوتنا <b>↓</b></button>
+        </div>
+        <div class="hero-foot"><span>دعوة فرح</span><span>٢٠٢٦</span></div>
+      </article>
+      <article class="slide verse" data-index="1">
+        <div class="panel">
+          <p class="eyebrow">آية من كتاب الله</p><span class="small-ornament">✦</span>
+          <blockquote>وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</blockquote>
+          <p class="reference">سورة الروم · الآية ٢١</p><div class="rule"><span>❋</span></div>
+          <p class="translation">على المودة والرحمة تبدأ حكايتنا</p>
+        </div>
+      </article>
+      <article class="slide celebration" data-index="2">
+        <div class="panel">
+          <p class="eyebrow">بكل الحب والفرح</p><span class="small-ornament">✧</span>
+          <h2>ندعوكم لمشاركتنا<br>فرحة العمر</h2>
+          <div class="names">كريم <i>♡</i> ندى</div>
+          <p class="invitation-copy">وجودكم بيننا يكمّل فرحتنا<br>ويجعل ليلتنا أجمل</p>
+          <div class="date-box"><span class="date-icon">◷</span><div><small>الموعد</small><strong>يُضاف تاريخ ووقت الفرح</strong></div></div>
+        </div>
+      </article>
+      <article class="slide venue" data-index="3">
+        <div class="panel">
+          <p class="eyebrow">في انتظاركم</p><span class="small-ornament">✦</span>
+          <h2>نلتقي على الفرح</h2>
+          <p class="venue-name">مكان الاحتفال</p>
+          <p class="venue-copy">اضغطوا هنا لفتح موقع القاعة<br>على خرائط Google</p>
+          <a class="map-button" href="https://maps.app.goo.gl/1naAK3LeX9Edkv8u7?g_st=iw" target="_blank" rel="noopener">افتح الموقع <span>↗</span></a>
+          <p class="closing">فرحتنا تكمل بوجودكم</p>
+          <button class="restart" data-slide="0">↺ &nbsp; من البداية</button>
+        </div>
+      </article>
+    </section>
+    <footer class="controls"><button id="prev" aria-label="الشريحة السابقة">←</button><span id="count">٠١ <i>/</i> ٠٤</span><button id="next" aria-label="الشريحة التالية">→</button></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
