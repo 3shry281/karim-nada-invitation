@@ -92,6 +92,43 @@ h1{font-size:clamp(55px,14vw,76px);line-height:1.15}
 .map-button{margin:14px 0 15px;padding:13px 27px;font-size:14px}
 @media(max-height:680px){.celebration .panel h2{font-size:31px;margin-bottom:7px}.celebration .names{font-size:38px}.celebration .invitation-copy{margin:7px 0 10px}.celebration .countdown-wrap{margin-top:10px}.celebration .countdown-title{margin-bottom:5px;font-size:18px}.celebration .countdown>div{padding:6px 4px}.venue .map-art{height:108px;margin-bottom:8px}}
 
+/* Softer colors, clearer type, and a more balanced card scale. */
+:root{--ink:#49372d;--gold:#a98355;--muted:#675649}
+.invite{width:min(calc(100% - 18px),500px);height:min(94svh,900px);margin:auto;padding:clamp(17px,4vw,28px) clamp(19px,5.5vw,36px) 17px}
+.slides{border-color:#fff7ebaa;border-radius:clamp(118px,32vw,166px) clamp(118px,32vw,166px) 22px 22px;box-shadow:0 20px 66px #140e0a58}
+.hero{background:linear-gradient(180deg,rgba(251,247,240,.28),rgba(251,247,240,.34))}
+.hero-copy{text-shadow:0 1px 12px #fff9}
+.hero .eyebrow{color:#514135;font-size:10px;letter-spacing:.13em}
+h1{font-size:clamp(54px,14vw,78px);line-height:1.04;color:#402f25;margin:16px 0 17px}
+h1 span{color:#9c774d}
+.subtitle{font-size:clamp(11px,3.3vw,13px);color:#554438;text-shadow:0 1px 8px #fff9;margin:9px 0 27px}
+.hero-foot{color:#4e3c30;text-shadow:0 1px 9px #fff9}
+.panel{max-width:340px;padding:clamp(21px,5vw,30px) clamp(18px,5vw,27px);background:linear-gradient(145deg,rgba(255,251,245,.94),rgba(249,242,232,.92));border-color:#fffdf4e6;box-shadow:0 16px 42px #38271e25,inset 0 1px 0 #fff}
+.eyebrow,.countdown-title{color:#846a4d}
+blockquote{color:#433128;font-size:clamp(21px,5.5vw,27px);line-height:1.78}
+.reference{color:#82684b}
+.translation{color:#655143;font-size:clamp(17px,4.7vw,19px)}
+.panel h2{font-size:clamp(35px,8.8vw,44px);line-height:1.08;color:#443229}
+.names{font-size:clamp(43px,11.2vw,54px);color:#443229}
+.invitation-copy,.venue-copy{font-size:clamp(11px,3.2vw,13px);color:#5f4e41;line-height:1.8}
+.date-box{color:#625143;background:#fffaf2a8;border-color:#a9835566}
+.date-icon{color:#96754f}
+.date-box small{color:#695646;font-size:8.5px;letter-spacing:.045em}
+.date-box strong{color:#49372d;font-size:14px}
+.countdown-title{font-size:9px;letter-spacing:.14em}
+.countdown>div{background:rgba(255,252,246,.95);border-color:#a983554d;box-shadow:0 5px 14px #59452b12}
+.countdown strong{color:#49372d;font-size:clamp(26px,6.6vw,33px)}
+.countdown span{color:#715d4b;font-size:7.5px}
+.venue-name{color:#594435;font-size:clamp(27px,7vw,31px)}
+.map-button{background:#5c4635;color:#fffaf2;border-color:#a9835580}
+.map-button span{color:#e8d4b5}
+.closing{color:#80664a;font-size:clamp(18px,4.8vw,21px)}
+.restart{color:#715b45}
+.tap-cue{color:#514033;opacity:.88}
+.tap-cue:after{color:#96754f}
+.next:focus-visible,.map-button:focus-visible,.restart:focus-visible,.controls button:focus-visible,.dot:focus-visible{outline:2px solid #96754f;outline-offset:4px}
+@media(max-height:740px){.invite{height:96svh;padding-top:12px;padding-bottom:12px}.panel{padding:17px 18px}.panel h2{font-size:clamp(32px,8vw,40px)}blockquote{font-size:21px;line-height:1.62}.countdown-wrap{margin-top:8px}.hero-copy{margin-top:2vh}.hero .tap-cue{bottom:50px}}
+
 /* One shared, softly blurred photograph carries through every slide. */
 html,body{direction:ltr}
 body{font-family:'Manrope',sans-serif;background:#1d1714}
@@ -119,3 +156,40 @@ h1{font-size:clamp(66px,16vw,91px);line-height:.98}
 .controls{direction:ltr}
 .countdown-wrap.celebration-started .countdown-title{font-family:'Manrope',sans-serif;font-size:10px}
 @media(max-height:740px){.panel{padding:18px 20px}.panel h2{font-size:clamp(34px,8vw,42px)}.verse blockquote{font-size:22px;line-height:1.7}.countdown-wrap{margin-top:9px}.countdown>div{padding:6px 4px}}
+
+/* Final accessible palette and card proportions. */
+:root{--ink:#49372d;--gold:#a98355;--muted:#675649}
+.invite{width:min(calc(100% - 18px),500px);height:min(94svh,900px);margin:auto;padding:clamp(17px,4vw,28px) clamp(19px,5.5vw,36px) 17px}
+.slides{border-color:#fff7ebaa;border-radius:clamp(118px,32vw,166px) clamp(118px,32vw,166px) 22px 22px;box-shadow:0 20px 66px #140e0a58}
+.hero{background:linear-gradient(180deg,rgba(251,247,240,.28),rgba(251,247,240,.34))}
+.hero-copy{text-shadow:0 1px 12px #fff9}
+.hero .eyebrow{color:#514135;font-size:10px;letter-spacing:.13em}
+h1{font-size:clamp(54px,14vw,78px);line-height:1.04;color:#402f25;margin:16px 0 17px}
+h1 span{color:#9c774d}
+.subtitle{font-size:clamp(11px,3.3vw,13px);color:#554438;text-shadow:0 1px 8px #fff9;margin:9px 0 27px}
+.hero-foot{color:#4e3c30;text-shadow:0 1px 9px #fff9}
+.panel{max-width:340px;padding:clamp(21px,5vw,30px) clamp(18px,5vw,27px);background:linear-gradient(145deg,rgba(255,251,245,.94),rgba(249,242,232,.92));border-color:#fffdf4e6;box-shadow:0 16px 42px #38271e25,inset 0 1px 0 #fff}
+.eyebrow,.countdown-title{color:#846a4d}
+blockquote{color:#433128;font-size:clamp(21px,5.5vw,27px);line-height:1.78}
+.reference{color:#82684b}
+.translation{color:#655143;font-size:clamp(17px,4.7vw,19px)}
+.panel h2{font-size:clamp(35px,8.8vw,44px);line-height:1.08;color:#443229}
+.names{font-size:clamp(43px,11.2vw,54px);color:#443229}
+.invitation-copy,.venue-copy{font-size:clamp(11px,3.2vw,13px);color:#5f4e41;line-height:1.8}
+.date-box{color:#625143;background:#fffaf2a8;border-color:#a9835566}
+.date-icon{color:#96754f}
+.date-box small{color:#695646;font-size:8.5px;letter-spacing:.045em}
+.date-box strong{color:#49372d;font-size:14px}
+.countdown-title{font-size:9px;letter-spacing:.14em}
+.countdown>div{background:rgba(255,252,246,.95);border-color:#a983554d;box-shadow:0 5px 14px #59452b12}
+.countdown strong{color:#49372d;font-size:clamp(26px,6.6vw,33px)}
+.countdown span{color:#715d4b;font-size:7.5px}
+.venue-name{color:#594435;font-size:clamp(27px,7vw,31px)}
+.map-button{background:#5c4635;color:#fffaf2;border-color:#a9835580}
+.map-button span{color:#e8d4b5}
+.closing{color:#80664a;font-size:clamp(18px,4.8vw,21px)}
+.restart{color:#715b45}
+.tap-cue{color:#514033;opacity:.88}
+.tap-cue:after{color:#96754f}
+.next:focus-visible,.map-button:focus-visible,.restart:focus-visible,.controls button:focus-visible,.dot:focus-visible{outline:2px solid #96754f;outline-offset:4px}
+@media(max-height:740px){.invite{height:96svh;padding-top:12px;padding-bottom:12px}.panel{padding:17px 18px}.panel h2{font-size:clamp(32px,8vw,40px)}blockquote{font-size:21px;line-height:1.62}.countdown-wrap{margin-top:8px}.hero-copy{margin-top:2vh}.hero .tap-cue{bottom:50px}}
