@@ -2,13 +2,24 @@ const slides=[...document.querySelectorAll('.slide')];
 const dots=[...document.querySelectorAll('.dot')];
 const count=document.querySelector('#slide-count');
 let current=0;
-const arabic=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-function show(index){current=(index+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));count.innerHTML=`${arabic(current+1)} <i>/</i> ${arabic(slides.length)}`}
+const digits=n=>String(n).padStart(2,'0');
+function show(index){current=(index+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));count.innerHTML=`${digits(current+1)} <i>/</i> ${digits(slides.length)}`}
 document.querySelector('#next').addEventListener('click',()=>show(current+1));
 document.querySelector('#prev').addEventListener('click',()=>show(current-1));
 dots.forEach(d=>d.addEventListener('click',()=>show(Number(d.dataset.slide))));
 document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(current+1)));
 document.querySelectorAll('.restart').forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.slide))));
+slides.forEach((slide,index)=>{
+  const cue=document.createElement('span');
+  cue.className='tap-cue';
+  cue.textContent=index===slides.length-1?'TAP TO START AGAIN':'TAP TO CONTINUE';
+  slide.append(cue);
+  slide.addEventListener('click',event=>{
+    if(event.target.closest('button,a'))return;
+    show(current+1);
+  });
+});
+show(0);
 let startX=0;
 document.querySelector('#slides').addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});
 document.querySelector('#slides').addEventListener('touchend',e=>{const delta=e.changedTouches[0].screenX-startX;if(Math.abs(delta)>55)show(current+(delta>0?1:-1))},{passive:true});
@@ -31,10 +42,10 @@ function updateCountdown(){
     minutes:Math.floor(seconds%3600/60),
     seconds:seconds%60
   };
-  Object.entries(values).forEach(([key,value])=>countdownFields[key].textContent=arabic(value));
+  Object.entries(values).forEach(([key,value])=>countdownFields[key].textContent=digits(value));
   if(remaining===0){
     countdownWrap.classList.add('celebration-started');
-    countdown.setAttribute('aria-label','فرحتنا بدأت');
+    countdown.setAttribute('aria-label','The celebration has begun');
   }
 }
 updateCountdown();
