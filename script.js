@@ -133,15 +133,51 @@
     });
   }, { passive: true });
 
-  /* ---------- music ---------- */
-  const player = $('#music-player');
+  /* ---------- music: only the El Leila part from the TikTok, on a loop ---------- */
   const musicBtn = $('#music');
-  const TRACK = 'MQ8DGyqPTvo';
+  const TRACK = 'mklHocHtsT8';       // Mahmoud El Esseily – El Leila (official channel)
+  const CLIP_START = 200.6;         // 3:20.6 – the part used in the TikTok
+  const CLIP_END = 240.6;           // 4:00.6
+  const FADE = 1.5;
+  let player = null;
+  let ready = false;
   let playing = false;
+  let watch;
+
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player('music-player', {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: TRACK,
+      playerVars: { start: Math.floor(CLIP_START), controls: 0, playsinline: 1, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3 },
+      events: {
+        onReady: () => { ready = true; if (playing) startClip(); },
+        onStateChange: e => { if (e.data === YT.PlayerState.ENDED && playing) startClip(true); }
+      }
+    });
+  };
+  const api = document.createElement('script');
+  api.src = 'https://www.youtube.com/iframe_api';
+  document.head.append(api);
+
+  function startClip(fromTop) {
+    const t = player.getCurrentTime ? player.getCurrentTime() : 0;
+    if (fromTop || t < CLIP_START - 0.5 || t >= CLIP_END - 0.2) player.seekTo(CLIP_START, true);
+    player.unMute();
+    player.playVideo();
+    clearInterval(watch);
+    watch = setInterval(() => {
+      const now = player.getCurrentTime();
+      if (now >= CLIP_END) { player.seekTo(CLIP_START, true); return; }
+      const v = Math.max(0, Math.min(1, (now - CLIP_START) / FADE, (CLIP_END - now) / FADE));
+      player.setVolume(Math.round(v * 100));
+    }, 100);
+  }
   function music(on) {
     playing = on;
-    if (on) player.src = `https://www.youtube-nocookie.com/embed/${TRACK}?autoplay=1&loop=1&playlist=${TRACK}&controls=0&playsinline=1&modestbranding=1`;
-    else player.removeAttribute('src');
+    if (ready) {
+      if (on) startClip();
+      else { clearInterval(watch); player.pauseVideo(); }
+    }
     musicBtn.classList.toggle('playing', on);
     musicBtn.setAttribute('aria-pressed', String(on));
     musicBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
