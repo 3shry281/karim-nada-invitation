@@ -3,7 +3,8 @@ const dots=[...document.querySelectorAll('.dot')];
 const count=document.querySelector('#slide-count');
 let current=0;
 const digits=n=>String(n).padStart(2,'0');
-function show(index){current=(index+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));count.innerHTML=`${digits(current+1)} <i>/</i> ${digits(slides.length)}`}
+const slideFrame=document.querySelector('#slides');
+function show(index){const next=(index+slides.length)%slides.length;slideFrame.classList.toggle('is-backward',next===(current-1+slides.length)%slides.length&&next!==current);current=next;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));count.innerHTML=`${digits(current+1)} <i>/</i> ${digits(slides.length)}`}
 document.querySelector('#next').addEventListener('click',()=>show(current+1));
 document.querySelector('#prev').addEventListener('click',()=>show(current-1));
 dots.forEach(d=>d.addEventListener('click',()=>show(Number(d.dataset.slide))));
