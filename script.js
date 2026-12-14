@@ -7,10 +7,28 @@ const slideFrame=document.querySelector('#slides');
 const mobileScroll=window.matchMedia('(max-width:700px)');
 let turnTimer;
 function updateSlideState(index){
+  const changed=index!==current;
   current=index;
+  if(changed&&mobileScroll.matches)showHeartBurst();
   slides.forEach((s,i)=>s.classList.toggle('active',i===current));
   dots.forEach((d,i)=>d.classList.toggle('active',i===current));
   count.innerHTML=`${digits(current+1)} <i>/</i> ${digits(slides.length)}`;
+}
+function showHeartBurst(){
+  const burst=document.createElement('div');
+  burst.className='heart-burst';
+  burst.setAttribute('aria-hidden','true');
+  ['♥','♡','♥'].forEach((shape,i)=>{
+    const heart=document.createElement('span');
+    heart.className='floating-heart';
+    heart.textContent=shape;
+    heart.style.setProperty('--heart-x',`${18+i*32+Math.random()*10}%`);
+    heart.style.setProperty('--heart-delay',`${i*90}ms`);
+    heart.style.setProperty('--heart-size',`${15+Math.random()*11}px`);
+    burst.append(heart);
+  });
+  slideFrame.append(burst);
+  burst.addEventListener('animationend',()=>burst.remove(),{once:true});
 }
 function show(index){
   const previous=current;
