@@ -40,7 +40,7 @@ document.querySelectorAll('.restart').forEach(b=>b.addEventListener('click',()=>
 slides.forEach((slide,index)=>{
   const cue=document.createElement('span');
   cue.className='tap-cue';
-  cue.textContent=mobileScroll.matches?(index===slides.length-1?'THANK YOU FOR CELEBRATING WITH US':'SCROLL TO CONTINUE ↓'):(index===slides.length-1?'TAP TO START AGAIN':'TAP TO CONTINUE');
+  cue.textContent=mobileScroll.matches?(index===slides.length-1?'THANK YOU FOR CELEBRATING WITH US':'SCROLL TO CONTINUE'):(index===slides.length-1?'TAP TO START AGAIN':'TAP TO CONTINUE');
   slide.append(cue);
   slide.addEventListener('click',event=>{
     if(mobileScroll.matches)return;
