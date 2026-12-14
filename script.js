@@ -123,9 +123,9 @@
   if (store) store.removeItem('kn-return');
   $('#map-btn').addEventListener('click', () => { if (store) store.setItem('kn-return', 'venue'); });
 
-  /* ---------- auto-advance: next section every 3 s; a touch, wheel or key restarts the wait,
+  /* ---------- auto-advance: next section every 5 s; a touch, wheel or key restarts the wait,
      so scrolling by hand works as usual ---------- */
-  const STEP = 3000;
+  const STEP = 5000;
   let autoTimer;
   function autoNext() {
     clearTimeout(autoTimer);
@@ -164,9 +164,11 @@
   const FADE_OUT = 1.2;
   let player = null;
   let ready = false;
-  let playing = false;
-  let warming = false;
-  let watch;
+  let playing = false;   // the guest wants the song on
+  let warming = false;   // preloading silently behind the envelope
+  let verified = false;  // the song itself is running, not an ad
+  let lastT = -1;
+  let lastFix = 0;
 
   /* show "tap to open" once the song is ready, or after a few seconds anyway */
   const showTapHint = () => gate.classList.add('ready');
@@ -179,10 +181,15 @@
       videoId: TRACK,
       playerVars: { start: Math.floor(CLIP_START), controls: 0, playsinline: 1, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3 },
       events: {
-        onReady: () => { ready = true; if (playing) startClip(true); else warmUp(); },
+        onReady: () => {
+          ready = true;
+          player.mute();
+          if (playing) startClip(true);
+          else { warming = true; player.seekTo(CLIP_START, true); player.playVideo(); }
+          setInterval(watchTick, 100);
+        },
         onError: () => showTapHint(),
         onStateChange: e => {
-          if (e.data === YT.PlayerState.PLAYING && warming) { warming = false; if (!playing) player.pauseVideo(); showTapHint(); }
           if (e.data === YT.PlayerState.ENDED && playing) { player.seekTo(CLIP_START, true); player.playVideo(); }
         }
       }
@@ -192,44 +199,58 @@
   if (window.YT && YT.loaded) initPlayer();
   else window.onYouTubeIframeAPIReady = initPlayer;
 
-  function loopWatch() {
-    clearInterval(watch);
-    watch = setInterval(() => {
-      const now = player.getCurrentTime();
-      if (now >= CLIP_END) { player.seekTo(CLIP_START, true); return; }
-      if (!playing) return;
-      const v = Math.max(0, Math.min(1, (CLIP_END - now) / FADE_OUT));
-      player.setVolume(Math.round(v * 100));
-    }, 100);
-  }
-  /* load the clip silently and hold it at its first second while the envelope shows.
-     Jumping back at the tap makes YouTube reload, so the tap only resumes it. */
-  function warmUp() {
-    warming = true;
-    player.mute();
-    player.seekTo(CLIP_START, true);
-    player.playVideo();
+  /* YouTube may put an ad before a video. The player stays muted until the song's own time
+     is seen moving inside the clip, so an ad, if one comes, plays silently and is never heard.
+     The clip loops before the video's end, so nothing plays after it either. */
+  function watchTick() {
+    const t = player.getCurrentTime() || 0;
+    const running = player.getPlayerState() === YT.PlayerState.PLAYING;
+    const inClip = t >= CLIP_START - 1.5 && t < CLIP_END + 1;
+    if (running && inClip && lastT >= 0 && t > lastT + 0.02) verified = true;
+    lastT = t;
+    if (running && !inClip) {               // an ad, or the video ran past the clip
+      verified = false;
+      player.mute();
+      if (Date.now() - lastFix > 1000) { player.seekTo(CLIP_START, true); lastFix = Date.now(); }
+      return;
+    }
+    if (t >= CLIP_END) { player.seekTo(CLIP_START, true); lastT = -1; return; }
+    if (warming && verified && !playing) { warming = false; player.pauseVideo(); showTapHint(); return; }
+    if (!playing || !verified) return;
+    if (player.isMuted()) player.unMute();
+    player.setVolume(Math.round(Math.max(0, Math.min(1, (CLIP_END - t) / FADE_OUT)) * 100));
   }
 
   function startClip(fromTop) {
-    const t = player.getCurrentTime ? player.getCurrentTime() : 0;
-    if (t < CLIP_START - 0.5 || t >= CLIP_END - 0.2 || (fromTop && t > CLIP_START + 1.5)) player.seekTo(CLIP_START, true);
+    const t = player.getCurrentTime() || 0;
     warming = false;
-    player.unMute();
-    player.setVolume(100);
+    if (verified) {
+      /* the song is loaded and held at its start: just resume it with sound */
+      if (t >= CLIP_END - 0.2 || (fromTop && t > CLIP_START + 1.5)) player.seekTo(CLIP_START, true);
+      player.unMute();
+      player.setVolume(100);
+    } else {
+      /* not confirmed yet (still loading, or an ad): play muted, sound comes on with the song */
+      player.mute();
+      if (t < CLIP_START - 1.5 || t > CLIP_END) player.seekTo(CLIP_START, true);
+    }
     player.playVideo();
-    loopWatch();
   }
   function music(on, fromTop) {
     playing = on;
     if (ready) {
       if (on) startClip(fromTop);
-      else { clearInterval(watch); player.pauseVideo(); }
+      else player.pauseVideo();
     }
     musicBtn.classList.toggle('playing', on);
     musicBtn.setAttribute('aria-pressed', String(on));
     musicBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
   }
+  /* stop the song while the guest is away (Maps, WhatsApp) and carry on when they return */
+  document.addEventListener('visibilitychange', () => {
+    if (!ready || !playing) return;
+    if (document.hidden) player.pauseVideo(); else player.playVideo();
+  });
   musicBtn.addEventListener('click', () => music(!playing));
 
   /* ---------- open the envelope ---------- */
