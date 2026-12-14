@@ -2,78 +2,256 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#251c19">
-  <meta name="description" content="Karim &amp; Nada's wedding invitation · December 24, 2026">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3a2a22">
   <title>Karim &amp; Nada — Wedding Invitation</title>
+  <meta name="description" content="Karim &amp; Nada's wedding · Thursday 24 December 2026 · 7:00 PM · Gardenia Plaza, Nasr City">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Karim &amp; Nada — Wedding Invitation">
+  <meta property="og:description" content="Thursday 24 December 2026 · 7:00 PM · Gardenia Plaza, Nasr City">
+  <meta property="og:image" content="https://3shry281.github.io/karim-nada-invitation/share.jpg">
+  <meta property="og:url" content="https://3shry281.github.io/karim-nada-invitation/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="couple-background.jpg">
-  <link rel="stylesheet" href="style.css?v=20261214-7">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="bg-soft.jpg">
+  <link rel="stylesheet" href="style.css?v=20261214-scroll2">
 </head>
-<body>
-  <div class="backdrop" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-  <iframe id="music-player" class="music-frame" width="200" height="200" title="Mahmoud El Esseily background music" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <main class="invite">
-    <header class="topbar"><span class="monogram" lang="ar" dir="rtl">ك <i>✦</i> ن</span><button id="music-toggle" class="music-toggle" type="button" aria-label="Play background music" aria-pressed="false"><span aria-hidden="true">♫</span><span id="music-label">PLAY MUSIC</span></button><span class="edition">KARIM &amp; NADA · 24 DECEMBER 2026</span></header>
-    <nav class="progress" aria-label="Invitation slides">
-      <button class="dot active" aria-label="Introduction" data-slide="0"></button><button class="dot" aria-label="Blessing" data-slide="1"></button><button class="dot" aria-label="Invitation" data-slide="2"></button><button class="dot" aria-label="Venue" data-slide="3"></button>
-    </nav>
-    <section class="slides" id="slides">
-      <article class="slide hero active" data-index="0">
-        <div class="hero-copy">
-          <p class="eyebrow">WITH LOVE, WE INVITE YOU</p>
-          <span class="ornament">❧</span>
-          <h1>Karim <span>&amp;</span> Nada</h1>
-          <p class="subtitle">A celebration of love, family &amp; forever</p>
-          <button class="next" data-next>TAP TO ENTER <b>↓</b></button>
-        </div>
-        <div class="hero-foot"><span>THE WEDDING INVITATION</span><span>CAIRO · 2026</span></div>
-      </article>
-      <article class="slide verse" data-index="1">
-        <div class="panel">
-          <p class="eyebrow">A BLESSING FOR OUR BEGINNING</p><span class="small-ornament">✦</span>
-          <blockquote lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</blockquote>
-          <p class="reference">SURAH AR-RUM · VERSE 21</p><div class="rule"><span>❋</span></div>
-          <p class="translation">On love and mercy, our story begins</p>
-        </div>
-      </article>
-      <article class="slide celebration" data-index="2">
-        <div class="panel">
-          <p class="eyebrow">SAVE THE DATE</p><span class="small-ornament">✧</span>
-          <h2>Join us for<br>our wedding</h2>
-          <div class="names">Karim <i>♡</i> Nada</div>
-          <p class="invitation-copy">Your presence will make our celebration<br>all the more special</p>
-          <p class="love-note" lang="ar" dir="rtl">الورد بيحب الندى، وكريم ربنا رزقه بأجمل ندى <span aria-hidden="true">🌸</span></p>
-          <div class="date-box"><span class="date-icon">◷</span><div><small>THURSDAY, DECEMBER 24, 2026</small><strong>7:00 PM</strong></div></div>
-          <div class="countdown-wrap">
-            <p class="countdown-title">COUNTING DOWN TO FOREVER</p>
-            <div class="countdown" id="countdown" role="timer" aria-label="Time remaining until the wedding">
-              <div><strong id="days">00</strong><span>DAYS</span></div><i>:</i>
-              <div><strong id="hours">00</strong><span>HOURS</span></div><i>:</i>
-              <div><strong id="minutes">00</strong><span>MINUTES</span></div><i>:</i>
-              <div><strong id="seconds">00</strong><span>SECONDS</span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="slide venue" data-index="3">
-        <div class="panel">
-          <p class="eyebrow">CELEBRATE WITH US</p><span class="small-ornament">✦</span>
-          <div class="map-art" aria-hidden="true"><span class="map-road road-one"></span><span class="map-road road-two"></span><span class="map-road road-three"></span><span class="map-pin">⌖</span><span class="map-sparkle sparkle-one">✦</span><span class="map-sparkle sparkle-two">✧</span></div>
-          <h2>Meet us<br>under the lights</h2>
-          <p class="venue-name">Gardenia Plaza</p>
-          <p class="venue-copy">Tap below to open the venue<br>in Google Maps</p>
-          <a class="map-button" href="https://maps.app.goo.gl/1naAK3LeX9Edkv8u7?g_st=iw" target="_blank" rel="noopener">OPEN LOCATION <span>↗</span></a>
-          <p class="closing">We can't wait to celebrate with you</p>
-          <button class="restart" data-slide="0">↺ &nbsp; START AGAIN</button>
-        </div>
-      </article>
+<body class="locked">
+
+  <!-- shared drawings -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gPetal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fffefb"/><stop offset=".6" stop-color="#f6efe5"/><stop offset="1" stop-color="#ded0bd"/>
+      </linearGradient>
+      <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f8e8b6"/><stop offset=".35" stop-color="#c99b4a"/><stop offset=".6" stop-color="#f1d58f"/><stop offset="1" stop-color="#9c7230"/>
+      </linearGradient>
+      <path id="petal" d="M0 -2C-15 -10 -19 -34 -8 -48C-4 -45 -1 -45 0 -49C1 -45 4 -45 8 -48C19 -34 15 -10 0 -2Z"/>
+      <path id="petal2" d="M0 0C-12 -6 -14 -24 0 -30C14 -24 12 -6 0 0Z"/>
+      <path id="leaf" d="M0 0C6 -8 7 -20 0 -30C-7 -20 -6 -8 0 0Z"/>
+    </defs>
+    <symbol id="bloom" viewBox="-62 -62 124 124">
+      <g fill="url(#gPetal)" stroke="#d6c7b2" stroke-width=".9" stroke-linejoin="round">
+        <use href="#petal"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/>
+        <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+        <use href="#petal" transform="rotate(22) scale(.74)"/><use href="#petal" transform="rotate(67) scale(.74)"/><use href="#petal" transform="rotate(112) scale(.74)"/><use href="#petal" transform="rotate(157) scale(.74)"/>
+        <use href="#petal" transform="rotate(202) scale(.74)"/><use href="#petal" transform="rotate(247) scale(.74)"/><use href="#petal" transform="rotate(292) scale(.74)"/><use href="#petal" transform="rotate(337) scale(.74)"/>
+        <use href="#petal" transform="rotate(5) scale(.5)"/><use href="#petal" transform="rotate(77) scale(.5)"/><use href="#petal" transform="rotate(149) scale(.5)"/><use href="#petal" transform="rotate(221) scale(.5)"/><use href="#petal" transform="rotate(293) scale(.5)"/>
+      </g>
+      <circle r="9" fill="#efe5d6" stroke="#d3c3ad" stroke-width=".8"/>
+      <g fill="#cfbd9f"><circle cx="5" cy="0" r="1.6"/><circle cx="1.5" cy="4.8" r="1.6"/><circle cx="-4" cy="2.9" r="1.6"/><circle cx="-4" cy="-2.9" r="1.6"/><circle cx="1.5" cy="-4.8" r="1.6"/><circle r="1.8"/></g>
+    </symbol>
+    <symbol id="blossom" viewBox="-34 -34 68 68">
+      <g fill="url(#gPetal)" stroke="#d6c7b2" stroke-width=".8">
+        <use href="#petal2"/><use href="#petal2" transform="rotate(72)"/><use href="#petal2" transform="rotate(144)"/><use href="#petal2" transform="rotate(216)"/><use href="#petal2" transform="rotate(288)"/>
+      </g>
+      <circle r="5" fill="#ecdfcb" stroke="#d3c3ad" stroke-width=".7"/>
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 80 200">
+      <path d="M40 198C37 150 45 100 40 8" fill="none" stroke="#cdbca4" stroke-width="1.6"/>
+      <g fill="url(#gPetal)" stroke="#d2c2ab" stroke-width=".8">
+        <use href="#leaf" transform="translate(39.5 172) rotate(-40)"/><use href="#leaf" transform="translate(39.5 160) rotate(40)"/>
+        <use href="#leaf" transform="translate(41 138) rotate(-40) scale(.95)"/><use href="#leaf" transform="translate(41 126) rotate(40) scale(.95)"/>
+        <use href="#leaf" transform="translate(42 104) rotate(-38) scale(.88)"/><use href="#leaf" transform="translate(42 92) rotate(38) scale(.88)"/>
+        <use href="#leaf" transform="translate(41.5 70) rotate(-35) scale(.8)"/><use href="#leaf" transform="translate(41.5 58) rotate(35) scale(.8)"/>
+        <use href="#leaf" transform="translate(40.5 38) rotate(-30) scale(.7)"/><use href="#leaf" transform="translate(40.5 28) rotate(30) scale(.7)"/>
+        <use href="#leaf" transform="translate(40 14) scale(.62)"/>
+      </g>
+    </symbol>
+    <symbol id="garland" viewBox="-100 -22 200 44">
+      <path d="M-92 6Q-46 -6 0 3Q46 -6 92 6" fill="none" stroke="#b49c7e" stroke-width="1.1"/>
+      <g fill="#c2ad8f">
+        <use href="#leaf" transform="translate(-82 3) rotate(-62) scale(.55)"/><use href="#leaf" transform="translate(-70 1) rotate(-118) scale(.55)"/>
+        <use href="#leaf" transform="translate(-58 -1) rotate(-60) scale(.6)"/><use href="#leaf" transform="translate(-45 -1) rotate(-120) scale(.6)"/>
+        <use href="#leaf" transform="translate(-33 0) rotate(-58) scale(.62)"/><use href="#leaf" transform="translate(-20 1) rotate(-122) scale(.6)"/>
+        <use href="#leaf" transform="translate(82 3) rotate(62) scale(.55)"/><use href="#leaf" transform="translate(70 1) rotate(118) scale(.55)"/>
+        <use href="#leaf" transform="translate(58 -1) rotate(60) scale(.6)"/><use href="#leaf" transform="translate(45 -1) rotate(120) scale(.6)"/>
+        <use href="#leaf" transform="translate(33 0) rotate(58) scale(.62)"/><use href="#leaf" transform="translate(20 1) rotate(122) scale(.6)"/>
+      </g>
+      <use href="#blossom" x="-12" y="-10" width="24" height="24"/>
+    </symbol>
+    <symbol id="rings" viewBox="0 0 70 52">
+      <g fill="none" stroke="url(#gGold)" stroke-width="4"><circle cx="26" cy="31" r="15"/><circle cx="44" cy="27" r="15"/></g>
+      <path d="M44 4l4.5 4.5L44 13l-4.5-4.5z" fill="#fffdf6" stroke="#c9a052" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.3l-1.4-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/></g><g fill="currentColor"><circle cx="8.2" cy="13.4" r="1"/><circle cx="12" cy="13.4" r="1"/><circle cx="15.8" cy="13.4" r="1"/><circle cx="8.2" cy="17" r="1"/><circle cx="12" cy="17" r="1"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.2 2"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.7" fill="#fff8ef"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.9 0 1.7.3 2.5.8V5.5l11-2.5v12.5a2.5 2.5 0 1 1-2.5-2.5c.9 0 1.7.3 2.5.8V7.2L9 9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="bg" aria-hidden="true"></div>
+  <div class="bg-tint" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div id="fx" aria-hidden="true"></div>
+  <iframe id="music-player" class="music-frame" title="Background music" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe>
+
+  <!-- envelope cover -->
+  <div class="gate" id="gate" role="button" tabindex="0" aria-label="Open the invitation">
+    <svg class="flora g-tl" style="--rot:-12deg" aria-hidden="true"><use href="#bloom"/></svg>
+    <svg class="flora g-tr" style="--rot:28deg" aria-hidden="true"><use href="#blossom"/></svg>
+    <svg class="flora g-sp" style="--rot:-28deg" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="flora g-br" style="--rot:14deg" aria-hidden="true"><use href="#bloom"/></svg>
+    <svg class="flora g-sp2" style="--rot:205deg" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="flora g-bl" style="--rot:-8deg" aria-hidden="true"><use href="#blossom"/></svg>
+
+    <p class="gate-eyebrow">TOGETHER WITH THEIR FAMILIES</p>
+    <div class="env" aria-hidden="true">
+      <div class="env-back"></div>
+      <div class="env-letter"><span class="letter-names">Karim &amp; Nada</span><span class="letter-date">24 · 12 · 2026</span></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal"><span>K&amp;N</span></div>
+    </div>
+    <h1 class="gate-names">Karim <span>&amp;</span> Nada</h1>
+    <p class="gate-ar" lang="ar" dir="rtl">دعوة فرح</p>
+    <p class="gate-tap">TAP TO OPEN <b aria-hidden="true">·</b> <span lang="ar" dir="rtl">اضغط للفتح</span></p>
+  </div>
+
+  <button class="music" id="music" type="button" aria-label="Play music" aria-pressed="false">
+    <svg class="note" aria-hidden="true"><use href="#i-note"/></svg>
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+
+  <nav class="dots" aria-label="Sections">
+    <button type="button" aria-label="Karim and Nada"></button>
+    <button type="button" aria-label="Quran verse"></button>
+    <button type="button" aria-label="Invitation"></button>
+    <button type="button" aria-label="Date and countdown"></button>
+    <button type="button" aria-label="Venue"></button>
+    <button type="button" aria-label="With love"></button>
+  </nav>
+
+  <main>
+    <!-- 1 · couple -->
+    <section class="sec hero" id="home">
+      <p class="eyebrow light r" style="--d:0">THE WEDDING OF</p>
+      <div class="arch r" style="--d:1">
+        <div class="arch-photo"><img src="couple.jpg" alt="Karim and Nada" width="900" height="1356" decoding="async"></div>
+        <svg class="rings" aria-hidden="true"><use href="#rings"/></svg>
+        <svg class="flora h-bl" style="--rot:-10deg" aria-hidden="true"><use href="#bloom"/></svg>
+        <svg class="flora h-br" style="--rot:20deg" aria-hidden="true"><use href="#blossom"/></svg>
+        <svg class="flora h-sp" style="--rot:22deg" aria-hidden="true"><use href="#sprig"/></svg>
+      </div>
+      <h2 class="names-xl r" style="--d:2">Karim <span class="amp">&amp;</span> Nada</h2>
+      <p class="hero-copy r" style="--d:3">Two hearts, one story — and a night we would love to share with you.</p>
+      <p class="hero-ar r" style="--d:4" lang="ar" dir="rtl">بكل الحب.. ندعوكم لتشاركونا فرحتنا</p>
+      <button class="cue" id="cue" type="button" aria-label="Scroll down"><span>SCROLL</span><i></i></button>
     </section>
-    <footer class="controls"><button id="prev" aria-label="Previous slide">←</button><span id="slide-count">01 <i>/</i> 04</span><button id="next" aria-label="Next slide">→</button></footer>
+
+    <!-- 2 · verse -->
+    <section class="sec" id="verse">
+      <div class="card">
+        <svg class="flora c-tr" style="--rot:18deg" aria-hidden="true"><use href="#bloom"/></svg>
+        <svg class="flora c-bl" style="--rot:-14deg" aria-hidden="true"><use href="#bloom"/></svg>
+        <svg class="flora c-sp" style="--rot:-14deg" aria-hidden="true"><use href="#sprig"/></svg>
+        <svg class="flora c-br" style="--rot:10deg" aria-hidden="true"><use href="#blossom"/></svg>
+        <svg class="rings c-rings" aria-hidden="true"><use href="#rings"/></svg>
+        <svg class="garland r" style="--d:0" aria-hidden="true"><use href="#garland"/></svg>
+        <p class="bism r" style="--d:1" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="ayah" lang="ar" dir="rtl">
+          <span class="r" style="--d:2">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ</span>
+          <span class="r" style="--d:3">أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</span>
+          <span class="r" style="--d:4">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</span>
+        </p>
+        <div class="pearls r" style="--d:5" aria-hidden="true"><span class="pearl-cluster"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <p class="sadaq r" style="--d:6" lang="ar" dir="rtl">صَدَقَ اللَّهُ العَظِيم</p>
+        <p class="surah r" style="--d:7">SURAH AR-RUM · 21</p>
+      </div>
+    </section>
+
+    <!-- 3 · invitation -->
+    <section class="sec" id="invite">
+      <div class="card">
+        <svg class="flora c-tl" style="--rot:-20deg" aria-hidden="true"><use href="#bloom"/></svg>
+        <svg class="flora c-br2" style="--rot:12deg" aria-hidden="true"><use href="#bloom"/></svg>
+        <svg class="flora c-sp2" style="--rot:16deg" aria-hidden="true"><use href="#sprig"/></svg>
+        <svg class="flora c-bl2" style="--rot:-6deg" aria-hidden="true"><use href="#blossom"/></svg>
+        <p class="eyebrow r" style="--d:0">INVITATION</p>
+        <svg class="garland small r" style="--d:0" aria-hidden="true"><use href="#garland"/></svg>
+        <h2 class="title r" style="--d:1">You Are<br>Invited</h2>
+        <p class="copy r" style="--d:2">Together with our families, we would be honoured to have you celebrate the marriage of</p>
+        <p class="script r" style="--d:3">Karim &amp; Nada</p>
+        <p class="copy-ar r" style="--d:4" lang="ar" dir="rtl">بقلوبٍ يملؤها الحب والفرح، يشرّفنا حضوركم ومشاركتكم أجمل ليلة في عمرنا</p>
+        <div class="pearls r" style="--d:5" aria-hidden="true"><span class="pearl-cluster"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <p class="love r" style="--d:6" lang="ar" dir="rtl">الورد بيحب الندى،<br>وكريم ربنا رزقه بأجمل ندى <span aria-hidden="true">🌸</span></p>
+      </div>
+    </section>
+
+    <!-- 4 · date -->
+    <section class="sec" id="date">
+      <div class="card">
+        <svg class="flora c-tr" style="--rot:24deg" aria-hidden="true"><use href="#bloom"/></svg>
+        <svg class="flora c-bl" style="--rot:-18deg" aria-hidden="true"><use href="#bloom"/></svg>
+        <svg class="flora c-sp" style="--rot:-10deg" aria-hidden="true"><use href="#sprig"/></svg>
+        <p class="eyebrow r" style="--d:0">SAVE THE DATE</p>
+        <p class="eyebrow-ar r" style="--d:0" lang="ar" dir="rtl">موعدنا</p>
+        <svg class="ico big r" style="--d:1" aria-hidden="true"><use href="#i-cal"/></svg>
+        <div class="date-row r" style="--d:2">
+          <span class="side">THURSDAY</span>
+          <span class="day">24</span>
+          <span class="side">DECEMBER</span>
+        </div>
+        <p class="year r" style="--d:2">2026</p>
+        <p class="date-ar r" style="--d:3" lang="ar" dir="rtl">الخميس ٢٤ ديسمبر ٢٠٢٦</p>
+        <div class="time r" style="--d:4">
+          <svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>
+          <span>7:00 PM</span>
+          <span class="time-ar" lang="ar" dir="rtl">الساعة ٧ مساءً</span>
+        </div>
+        <p class="count-title r" style="--d:5">COUNTING DOWN TO FOREVER</p>
+        <div class="count r" style="--d:6" id="count" role="timer" aria-label="Time left until the wedding">
+          <div><strong id="cd-d">00</strong><span>DAYS</span></div>
+          <div><strong id="cd-h">00</strong><span>HOURS</span></div>
+          <div><strong id="cd-m">00</strong><span>MINUTES</span></div>
+          <div><strong id="cd-s">00</strong><span>SECONDS</span></div>
+        </div>
+        <p class="count-done" lang="ar" dir="rtl">الفرح بدأ.. ألف مبروك ♡</p>
+        <a class="btn btn-line r" style="--d:7" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Karim%20%26%20Nada%20Wedding&amp;dates=20261224T170000Z%2F20261224T220000Z&amp;location=Gardenia%20Plaza%2C%20Nasr%20City%2C%20Cairo&amp;details=https%3A%2F%2Fmaps.app.goo.gl%2F1naAK3LeX9Edkv8u7">ADD TO CALENDAR</a>
+      </div>
+    </section>
+
+    <!-- 5 · venue -->
+    <section class="sec" id="venue">
+      <div class="card">
+        <svg class="flora c-tl" style="--rot:-16deg" aria-hidden="true"><use href="#bloom"/></svg>
+        <svg class="flora c-br2" style="--rot:20deg" aria-hidden="true"><use href="#bloom"/></svg>
+        <svg class="flora c-sp2" style="--rot:12deg" aria-hidden="true"><use href="#sprig"/></svg>
+        <svg class="flora c-bl2" style="--rot:-6deg" aria-hidden="true"><use href="#blossom"/></svg>
+        <p class="eyebrow r" style="--d:0">THE VENUE</p>
+        <p class="eyebrow-ar r" style="--d:0" lang="ar" dir="rtl">مكان الفرح</p>
+        <div class="pin r" style="--d:1" aria-hidden="true"><svg class="ico"><use href="#i-pin"/></svg></div>
+        <h2 class="venue-name r" style="--d:2">Gardenia Plaza</h2>
+        <p class="venue-ar r" style="--d:3" lang="ar" dir="rtl">جاردينيا بلازا · دار الحرب الكيميائية</p>
+        <p class="venue-sub r" style="--d:3">NASR CITY · CAIRO</p>
+        <a class="btn btn-gold r" style="--d:4" href="https://maps.app.goo.gl/1naAK3LeX9Edkv8u7?g_st=iw" target="_blank" rel="noopener">OPEN LOCATION <span aria-hidden="true">↗</span></a>
+        <p class="venue-note r" style="--d:5" lang="ar" dir="rtl">مستنيينكم تنوّروا ليلتنا</p>
+      </div>
+    </section>
+
+    <!-- 6 · closing -->
+    <section class="sec" id="love">
+      <div class="card closing">
+        <svg class="flora c-tr" style="--rot:18deg" aria-hidden="true"><use href="#bloom"/></svg>
+        <svg class="flora c-bl" style="--rot:-12deg" aria-hidden="true"><use href="#bloom"/></svg>
+        <svg class="flora c-sp" style="--rot:-12deg" aria-hidden="true"><use href="#sprig"/></svg>
+        <svg class="flora c-br" style="--rot:10deg" aria-hidden="true"><use href="#blossom"/></svg>
+        <p class="eyebrow r" style="--d:0">FROM OUR HEARTS</p>
+        <svg class="rings mid r" style="--d:1" aria-hidden="true"><use href="#rings"/></svg>
+        <p class="script big r" style="--d:2">Karim &amp; Nada</p>
+        <p class="copy r" style="--d:3">We can't wait to celebrate with you</p>
+        <p class="copy-ar r" style="--d:4" lang="ar" dir="rtl">وجودكم هو اللي هيكمّل فرحتنا</p>
+        <button class="love-btn r" style="--d:5" id="love-btn" type="button" aria-label="Send love"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+        <p class="love-hint r" style="--d:5">TAP TO SEND LOVE</p>
+        <p class="sign r" style="--d:6">24 · 12 · 2026</p>
+        <button class="to-top r" style="--d:7" id="to-top" type="button">↑ &nbsp;BACK TO THE START</button>
+      </div>
+    </section>
   </main>
-  <script src="script.js?v=20261214-7"></script>
+
+  <script src="script.js?v=20261214-scroll2"></script>
 </body>
 </html>

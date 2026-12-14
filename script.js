@@ -1,118 +1,194 @@
-const slides=[...document.querySelectorAll('.slide')];
-const dots=[...document.querySelectorAll('.dot')];
-const count=document.querySelector('#slide-count');
-let current=0;
-const digits=n=>String(n).padStart(2,'0');
-const slideFrame=document.querySelector('#slides');
-const mobileScroll=window.matchMedia('(max-width:700px)');
-let turnTimer;
-function updateSlideState(index){
-  const changed=index!==current;
-  current=index;
-  if(changed&&mobileScroll.matches)showHeartBurst();
-  slides.forEach((s,i)=>s.classList.toggle('active',i===current));
-  dots.forEach((d,i)=>d.classList.toggle('active',i===current));
-  count.innerHTML=`${digits(current+1)} <i>/</i> ${digits(slides.length)}`;
-}
-function showHeartBurst(){
-  const burst=document.createElement('div');
-  burst.className='heart-burst';
-  burst.setAttribute('aria-hidden','true');
-  ['♥','♡','♥'].forEach((shape,i)=>{
-    const heart=document.createElement('span');
-    heart.className='floating-heart';
-    heart.textContent=shape;
-    heart.style.setProperty('--heart-x',`${18+i*32+Math.random()*10}%`);
-    heart.style.setProperty('--heart-delay',`${i*90}ms`);
-    heart.style.setProperty('--heart-size',`${15+Math.random()*11}px`);
-    burst.append(heart);
-  });
-  slideFrame.append(burst);
-  burst.addEventListener('animationend',()=>burst.remove(),{once:true});
-}
-function show(index){
-  const previous=current;
-  const next=(index+slides.length)%slides.length;
-  if(mobileScroll.matches){
-    updateSlideState(next);
-    slideFrame.scrollTo({top:slides[next].offsetTop-slides[0].offsetTop,behavior:'smooth'});
-    return;
-  }
-  if(next!==previous){
-    const backward=next===(previous-1+slides.length)%slides.length;
-    slideFrame.classList.toggle('is-backward',backward);
-    slides[previous].classList.remove('turn-out','turn-in');
-    slides[next].classList.remove('turn-out','turn-in');
-    slides[previous].classList.add('turn-out');
-    slides[next].classList.add('turn-in');
-    clearTimeout(turnTimer);
-    turnTimer=setTimeout(()=>slides.forEach(s=>s.classList.remove('turn-out','turn-in')),850);
-  }
-  updateSlideState(next);
-}
-document.querySelector('#next').addEventListener('click',()=>show(current+1));
-document.querySelector('#prev').addEventListener('click',()=>show(current-1));
-dots.forEach(d=>d.addEventListener('click',()=>show(Number(d.dataset.slide))));
-document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(current+1)));
-document.querySelectorAll('.restart').forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.slide))));
-slides.forEach((slide,index)=>{
-  const cue=document.createElement('span');
-  cue.className='tap-cue';
-  cue.textContent=mobileScroll.matches?(index===slides.length-1?'THANK YOU FOR CELEBRATING WITH US':'SCROLL TO CONTINUE'):(index===slides.length-1?'TAP TO START AGAIN':'TAP TO CONTINUE');
-  slide.append(cue);
-  slide.addEventListener('click',event=>{
-    if(mobileScroll.matches)return;
-    if(event.target.closest('button,a'))return;
-    show(current+1);
-  });
-});
-let scrollTimer;
-slideFrame.addEventListener('scroll',()=>{
-  if(!mobileScroll.matches)return;
-  clearTimeout(scrollTimer);
-  scrollTimer=setTimeout(()=>updateSlideState(Math.max(0,Math.min(slides.length-1,Math.round(slideFrame.scrollTop/slideFrame.clientHeight)))),90);
-},{passive:true});
-show(0);
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const body = document.body;
+  const fx = $('#fx');
+  const gate = $('#gate');
+  const secs = $$('.sec');
+  const dots = $$('.dots button');
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const HEART = '<svg viewBox="0 0 24 24"><use href="#heart"/></svg>';
+  const COLORS = ['#f2b8b0', '#e59a92', '#d67c74', '#f8d6cf', '#e9c983', '#fff1e4', '#c9837a'];
+  let opened = false;
+  let active = -1;
+  let burstTimer;
 
-const musicPlayer=document.querySelector('#music-player');
-const musicToggle=document.querySelector('#music-toggle');
-const musicLabel=document.querySelector('#music-label');
-const esseilyTrack='MQ8DGyqPTvo';
-let musicPlaying=false;
-function setMusic(playing){
-  musicPlaying=playing;
-  if(playing)musicPlayer.src=`https://www.youtube-nocookie.com/embed/${esseilyTrack}?autoplay=1&loop=1&playlist=${esseilyTrack}&controls=0&playsinline=1&modestbranding=1`;
-  else musicPlayer.removeAttribute('src');
-  musicToggle.setAttribute('aria-pressed',String(playing));
-  musicToggle.setAttribute('aria-label',playing?'Pause background music':'Play background music');
-  musicLabel.textContent=playing?'PAUSE MUSIC':'PLAY MUSIC';
-}
-musicToggle.addEventListener('click',()=>setMusic(!musicPlaying));
-document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(!musicPlaying)setMusic(true)}));
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-const weddingDate=new Date('2026-12-24T19:00:00+02:00').getTime();
-const countdown=document.querySelector('#countdown');
-const countdownWrap=document.querySelector('.countdown-wrap');
-const countdownFields={
-  days:document.querySelector('#days'),
-  hours:document.querySelector('#hours'),
-  minutes:document.querySelector('#minutes'),
-  seconds:document.querySelector('#seconds')
-};
-function updateCountdown(){
-  const remaining=Math.max(0,weddingDate-Date.now());
-  const seconds=Math.floor(remaining/1000);
-  const values={
-    days:Math.floor(seconds/86400),
-    hours:Math.floor(seconds%86400/3600),
-    minutes:Math.floor(seconds%3600/60),
-    seconds:seconds%60
-  };
-  Object.entries(values).forEach(([key,value])=>countdownFields[key].textContent=digits(value));
-  if(remaining===0){
-    countdownWrap.classList.add('celebration-started');
-    countdown.setAttribute('aria-label','The celebration has begun');
+  /* ---------- effects ---------- */
+  function spawn(cls, vars, html) {
+    const el = document.createElement('span');
+    el.className = cls;
+    for (const k in vars) el.style.setProperty('--' + k, vars[k]);
+    if (html) el.innerHTML = html;
+    fx.append(el);
+    const kill = () => el.remove();
+    el.addEventListener('animationend', e => { if (e.target === el) kill(); });
+    setTimeout(kill, 7000);
+    return el;
   }
-}
-updateCountdown();
-setInterval(updateCountdown,1000);
+
+  function hearts(n = 16) {
+    if (reduce) n = Math.min(n, 4);
+    const H = innerHeight;
+    for (let i = 0; i < n; i++) {
+      spawn('h', {
+        x: rnd(2, 94) + '%', s: rnd(14, 34) + 'px', c: pick(COLORS),
+        t: rnd(2.8, 4.6) + 's', dl: rnd(0, 0.9) + 's', dx: rnd(-70, 70) + 'px',
+        rise: rnd(H * 0.5, H * 1.05) + 'px', r0: rnd(-30, 30) + 'deg', r1: rnd(-45, 45) + 'deg'
+      }, HEART);
+    }
+  }
+
+  function sparkles(n, el) {
+    if (reduce) return;
+    const r = el ? el.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
+    for (let i = 0; i < n; i++) {
+      spawn('spark', {
+        x: r.left + rnd(0, r.width) + 'px', y: r.top + rnd(0, r.height) + 'px',
+        s: rnd(10, 20) + 'px', dl: rnd(0, 0.8) + 's'
+      }).textContent = pick(['✦', '✧', '✦']);
+    }
+  }
+
+  function pop(x, y, n = 7) {
+    if (reduce) n = Math.min(n, 3);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + rnd(-0.3, 0.3);
+      const d = rnd(40, 95);
+      spawn('pop', {
+        x0: x - 9 + 'px', y0: y - 9 + 'px', dx: Math.cos(a) * d + 'px', dy: Math.sin(a) * d - 30 + 'px',
+        s: rnd(12, 22) + 'px', c: pick(COLORS), r1: rnd(-40, 40) + 'deg'
+      }, HEART);
+    }
+  }
+
+  function startPetals() {
+    if (reduce) return;
+    const box = $('#petals');
+    const n = innerWidth < 600 ? 10 : 16;
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('i');
+      p.className = 'petal';
+      const t = rnd(11, 19);
+      p.style.cssText = `--x:${rnd(0, 100)}%;--s:${rnd(8, 15)}px;--t:${t}s;--dl:${-rnd(0, t)}s;--sw:${rnd(20, 60)}px;--o:${rnd(0.45, 0.85)}`;
+      box.append(p);
+    }
+  }
+
+  /* ---------- sections: reveal + hearts on every scroll ---------- */
+  function setActive(i) {
+    if (i < 0 || i === active) return;
+    active = i;
+    dots.forEach((d, k) => {
+      d.classList.toggle('on', k === i);
+      if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+    if (!opened) return;
+    secs[i].classList.add('in');
+    clearTimeout(burstTimer);
+    burstTimer = setTimeout(() => {
+      hearts(i === 0 ? 12 : 16);
+      sparkles(8, secs[i].querySelector('.card, .arch'));
+    }, 160);
+  }
+
+  const middle = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) setActive(secs.indexOf(e.target)); });
+  }, { rootMargin: '-48% 0px -48% 0px' });
+  const away = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (!e.isIntersecting && opened) e.target.classList.remove('in'); });
+  });
+  secs.forEach(s => { middle.observe(s); away.observe(s); });
+
+  const go = i => secs[i] && secs[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  $('#cue').addEventListener('click', () => go(1));
+  $('#to-top').addEventListener('click', () => go(0));
+  $('#love-btn').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    pop(r.left + r.width / 2, r.top + r.height / 2, 14);
+    hearts(28);
+  });
+
+  /* tap anywhere → little hearts */
+  document.addEventListener('click', e => {
+    if (!opened || e.target.closest('a, button, .gate')) return;
+    pop(e.clientX, e.clientY, 6);
+  });
+
+  /* gentle zoom on the background while scrolling */
+  const bg = $('.bg');
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking || reduce) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? scrollY / max : 0;
+      bg.style.setProperty('--z', (1.04 + p * 0.1).toFixed(4));
+      ticking = false;
+    });
+  }, { passive: true });
+
+  /* ---------- music ---------- */
+  const player = $('#music-player');
+  const musicBtn = $('#music');
+  const TRACK = 'MQ8DGyqPTvo';
+  let playing = false;
+  function music(on) {
+    playing = on;
+    if (on) player.src = `https://www.youtube-nocookie.com/embed/${TRACK}?autoplay=1&loop=1&playlist=${TRACK}&controls=0&playsinline=1&modestbranding=1`;
+    else player.removeAttribute('src');
+    musicBtn.classList.toggle('playing', on);
+    musicBtn.setAttribute('aria-pressed', String(on));
+    musicBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+  }
+  musicBtn.addEventListener('click', () => music(!playing));
+
+  /* ---------- open the envelope ---------- */
+  function openGate() {
+    if (opened) return;
+    opened = true;
+    gate.classList.add('open');
+    body.classList.add('opened');
+    music(true);
+    setTimeout(() => {
+      pop(innerWidth / 2, innerHeight * 0.45, 12);
+      hearts(26);
+    }, 450);
+    setTimeout(() => {
+      body.classList.remove('locked');
+      scrollTo(0, 0);
+      setActive(0);
+      secs[Math.max(active, 0)].classList.add('in');
+      startPetals();
+    }, 1250);
+    setTimeout(() => gate.remove(), 2700);
+  }
+  gate.addEventListener('click', openGate);
+  gate.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGate(); }
+  });
+
+  /* ---------- countdown ---------- */
+  const target = new Date('2026-12-24T19:00:00+02:00').getTime();
+  const count = $('#count');
+  const f = { d: $('#cd-d'), h: $('#cd-h'), m: $('#cd-m'), s: $('#cd-s') };
+  const two = n => String(n).padStart(2, '0');
+  function tick() {
+    const left = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    f.d.textContent = two(Math.floor(left / 86400));
+    f.h.textContent = two(Math.floor((left % 86400) / 3600));
+    f.m.textContent = two(Math.floor((left % 3600) / 60));
+    f.s.textContent = two(left % 60);
+    f.s.classList.remove('flip');
+    void f.s.offsetWidth;
+    f.s.classList.add('flip');
+    if (!left) count.classList.add('done');
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
