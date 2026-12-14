@@ -113,6 +113,14 @@
     hearts(28);
   });
 
+  /* venue button: on Android ask for the Google Maps app by name. In-app browsers
+     (WhatsApp, Instagram) close themselves on a plain Maps link instead of opening the
+     app; an intent link opens Maps, or Google Maps on the web if the app is missing. */
+  if (/Android/i.test(navigator.userAgent)) {
+    const web = 'https://www.google.com/maps/search/?api=1&query=Gardenia%20Plaza%2C%20Nasr%20City&query_place_id=ChIJcYcCZ-MXWBQR9F9nEiZNjUw';
+    $('#map-btn').href = 'intent://maps.app.goo.gl/JCUQvAyWs85pJiWb6#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+  }
+
   /* tap anywhere → little hearts */
   document.addEventListener('click', e => {
     if (!opened || e.target.closest('a, button, .gate')) return;
