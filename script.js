@@ -113,13 +113,28 @@
     hearts(28);
   });
 
-  /* venue button: on Android ask for the Google Maps app by name. In-app browsers
-     (WhatsApp, Instagram) close themselves on a plain Maps link instead of opening the
-     app; an intent link opens Maps, or Google Maps on the web if the app is missing. */
-  if (/Android/i.test(navigator.userAgent)) {
-    const web = 'https://www.google.com/maps/search/?api=1&query=Gardenia%20Plaza%2C%20Nasr%20City&query_place_id=ChIJcYcCZ-MXWBQR9F9nEiZNjUw';
-    $('#map-btn').href = 'intent://maps.app.goo.gl/JCUQvAyWs85pJiWb6#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+  /* venue button on Android: Xiaomi and other phones do not let the WhatsApp browser hand a
+     Maps link to the Maps app (it closes and goes back to the chat), so open our own map page
+     with Google Maps inside it; that page also has a button for the Maps app. */
+  if (/Android/i.test(navigator.userAgent)) $('#map-btn').href = 'map.html';
+  /* coming back from the map page reloads the invitation: after the envelope, start at the venue */
+  const store = (() => { try { return sessionStorage; } catch (e) { return null; } })();
+  const returnTo = store && store.getItem('kn-return');
+  if (store) store.removeItem('kn-return');
+  $('#map-btn').addEventListener('click', () => { if (store) store.setItem('kn-return', 'venue'); });
+
+  /* ---------- auto-advance: next section every 3 s; a touch, wheel or key restarts the wait,
+     so scrolling by hand works as usual ---------- */
+  const STEP = 3000;
+  let autoTimer;
+  function autoNext() {
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(() => {
+      if (active < secs.length - 1) { go(active + 1); autoNext(); }
+    }, STEP);
   }
+  ['pointerdown', 'touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(type =>
+    addEventListener(type, () => { if (opened) autoNext(); }, { passive: true }));
 
   /* tap anywhere → little hearts */
   document.addEventListener('click', e => {
@@ -230,10 +245,12 @@
     }, 450);
     setTimeout(() => {
       body.classList.remove('locked');
-      scrollTo(0, 0);
-      setActive(0);
+      const first = Math.max(0, secs.findIndex(s => s.id === returnTo));
+      if (first) secs[first].scrollIntoView(); else scrollTo(0, 0);
+      setActive(first);
       secs[Math.max(active, 0)].classList.add('in');
       startPetals();
+      autoNext();
     }, 1250);
     setTimeout(() => gate.remove(), 2700);
   }
