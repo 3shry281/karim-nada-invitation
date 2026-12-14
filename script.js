@@ -138,44 +138,69 @@
   const TRACK = 'mklHocHtsT8';       // Mahmoud El Esseily – El Leila (official channel)
   const CLIP_START = 200.6;         // 3:20.6 – the part used in the TikTok
   const CLIP_END = 240.6;           // 4:00.6
-  const FADE = 1.5;
+  const FADE_OUT = 1.2;
   let player = null;
   let ready = false;
   let playing = false;
+  let warming = false;
   let watch;
 
-  window.onYouTubeIframeAPIReady = () => {
+  /* show "tap to open" once the song is ready, or after a few seconds anyway */
+  const showTapHint = () => gate.classList.add('ready');
+  setTimeout(showTapHint, 4500);
+
+  function initPlayer() {
+    if (player) return;
     player = new YT.Player('music-player', {
       host: 'https://www.youtube-nocookie.com',
       videoId: TRACK,
       playerVars: { start: Math.floor(CLIP_START), controls: 0, playsinline: 1, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3 },
       events: {
-        onReady: () => { ready = true; if (playing) startClip(); },
-        onStateChange: e => { if (e.data === YT.PlayerState.ENDED && playing) startClip(true); }
+        onReady: () => { ready = true; if (playing) startClip(true); else warmUp(); },
+        onError: () => showTapHint(),
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING && warming) { warming = false; if (!playing) player.pauseVideo(); showTapHint(); }
+          if (e.data === YT.PlayerState.ENDED && playing) { player.seekTo(CLIP_START, true); player.playVideo(); }
+        }
       }
     });
-  };
-  const api = document.createElement('script');
-  api.src = 'https://www.youtube.com/iframe_api';
-  document.head.append(api);
+  }
+  /* the API script starts loading from <head>; it may already be ready */
+  if (window.YT && YT.loaded) initPlayer();
+  else window.onYouTubeIframeAPIReady = initPlayer;
 
-  function startClip(fromTop) {
-    const t = player.getCurrentTime ? player.getCurrentTime() : 0;
-    if (fromTop || t < CLIP_START - 0.5 || t >= CLIP_END - 0.2) player.seekTo(CLIP_START, true);
-    player.unMute();
-    player.playVideo();
+  function loopWatch() {
     clearInterval(watch);
     watch = setInterval(() => {
       const now = player.getCurrentTime();
       if (now >= CLIP_END) { player.seekTo(CLIP_START, true); return; }
-      const v = Math.max(0, Math.min(1, (now - CLIP_START) / FADE, (CLIP_END - now) / FADE));
+      if (!playing) return;
+      const v = Math.max(0, Math.min(1, (CLIP_END - now) / FADE_OUT));
       player.setVolume(Math.round(v * 100));
     }, 100);
   }
-  function music(on) {
+  /* load the clip silently and hold it at its first second while the envelope shows.
+     Jumping back at the tap makes YouTube reload, so the tap only resumes it. */
+  function warmUp() {
+    warming = true;
+    player.mute();
+    player.seekTo(CLIP_START, true);
+    player.playVideo();
+  }
+
+  function startClip(fromTop) {
+    const t = player.getCurrentTime ? player.getCurrentTime() : 0;
+    if (t < CLIP_START - 0.5 || t >= CLIP_END - 0.2 || (fromTop && t > CLIP_START + 1.5)) player.seekTo(CLIP_START, true);
+    warming = false;
+    player.unMute();
+    player.setVolume(100);
+    player.playVideo();
+    loopWatch();
+  }
+  function music(on, fromTop) {
     playing = on;
     if (ready) {
-      if (on) startClip();
+      if (on) startClip(fromTop);
       else { clearInterval(watch); player.pauseVideo(); }
     }
     musicBtn.classList.toggle('playing', on);
@@ -190,7 +215,7 @@
     opened = true;
     gate.classList.add('open');
     body.classList.add('opened');
-    music(true);
+    music(true, true);
     setTimeout(() => {
       pop(innerWidth / 2, innerHeight * 0.45, 12);
       hearts(26);

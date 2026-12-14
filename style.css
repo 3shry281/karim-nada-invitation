@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}
 .petals{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 2s}
 body.opened .petals{opacity:1}
 #fx{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
-.music-frame{position:fixed;left:-220px;bottom:0;width:200px;height:200px;overflow:hidden;opacity:.001;pointer-events:none}
+.music-frame{position:fixed;z-index:-1;left:0;bottom:0;width:200px;height:200px;overflow:hidden;opacity:.01;pointer-events:none}
 .music-frame iframe{width:200px;height:200px;border:0}
 
 /* ---------- floating controls ---------- */
@@ -53,7 +53,8 @@ body.opened .dots{opacity:1}
   transition:opacity 1s ease 1.2s,transform 1.3s ease 1.2s,filter 1s ease 1.2s,visibility 0s linear 2.4s}
 .gate.open{opacity:0;transform:scale(1.1);filter:blur(10px);visibility:hidden;pointer-events:none}
 .gate>p,.gate>h1,.gate>.env{animation:rise-in 1.1s cubic-bezier(.2,.8,.2,1) both}
-.gate>.env{animation-delay:.15s}.gate>.gate-names{animation-delay:.35s}.gate>.gate-ar{animation-delay:.5s}.gate>.gate-tap{animation:rise-in 1.1s .7s both,breathe 2.2s 1.8s ease-in-out infinite}
+.gate>.env{animation-delay:.15s}.gate>.gate-names{animation-delay:.35s}.gate>.gate-ar{animation-delay:.5s}.gate>.gate-tap{opacity:0;animation:none}
+.gate.ready>.gate-tap{animation:rise-in .9s both,breathe 2.2s .9s ease-in-out infinite}
 @keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
 .gate .flora{opacity:1;transform:rotate(var(--rot,0deg));transition:none}
@@ -189,7 +190,7 @@ main{position:relative;z-index:2}
 .ayah{margin-top:8px;font-size:clamp(21px,6vw,25px);line-height:2.05;color:#45302a}
 .ayah span{display:block}
 .sadaq{font-size:18px;color:var(--taupe)}
-.surah{margin-top:6px;font-size:9.5px;font-weight:600;letter-spacing:.3em;color:var(--muted)}
+.surah{margin-top:4px;font-size:17px;color:var(--taupe)}
 
 /* date */
 .ico{width:26px;height:26px;color:var(--taupe);flex:none}
