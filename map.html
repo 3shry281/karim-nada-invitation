@@ -39,6 +39,7 @@
       background: linear-gradient(135deg, #d9b871, #b3883e 55%, #dcbe7c);
       box-shadow: 0 14px 28px -12px rgba(110, 76, 28, .8);
     }
+    .open svg { width: 17px; height: 17px; }
     .open:active { transform: translateX(-50%) scale(.96); }
   </style>
 </head>
@@ -57,17 +58,18 @@
   <main>
     <iframe title="Gardenia Plaza on Google Maps" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2600!2d31.4006619!3d30.0801908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145817e367028771%3A0x4c8d4d2612675ff4!2sGardenia%20Plaza!5e0!3m2!1sen!2seg!4v1765800000000!5m2!1sen!2seg"></iframe>
-    <a class="open" id="open-app" href="https://maps.app.goo.gl/JCUQvAyWs85pJiWb6">OPEN IN GOOGLE MAPS <span aria-hidden="true">↗</span></a>
+    <a class="open" id="open-app" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gardenia%20Plaza%2C%20Nasr%20City&amp;destination_place_id=ChIJcYcCZ-MXWBQR9F9nEiZNjUw&amp;travelmode=driving"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>GET DIRECTIONS</a>
   </main>
   <script>
     /* back: return to the invitation where it was, if we came from it */
     document.querySelector('.back').addEventListener('click', e => {
       if (history.length > 1 && document.referrer.indexOf(location.host) !== -1) { e.preventDefault(); history.back(); }
     });
-    /* on Android name the Google Maps app; without it, Google Maps opens on the web */
+    /* directions to the venue. On Android name the Google Maps app, so it opens even when the
+       phone is set to open Maps links in the browser; without the app, directions open on the web. */
     if (/Android/i.test(navigator.userAgent)) {
-      const web = 'https://www.google.com/maps/search/?api=1&query=Gardenia%20Plaza%2C%20Nasr%20City&query_place_id=ChIJcYcCZ-MXWBQR9F9nEiZNjUw';
-      document.getElementById('open-app').href = 'intent://maps.app.goo.gl/JCUQvAyWs85pJiWb6#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+      const web = document.getElementById('open-app').href;
+      document.getElementById('open-app').href = 'intent://' + web.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
     }
   </script>
 </body>
