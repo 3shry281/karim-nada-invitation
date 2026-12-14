@@ -9,13 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261214-3">
+  <link rel="stylesheet" href="style.css?v=20261214-4">
 </head>
 <body>
   <div class="backdrop" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+  <iframe id="music-player" class="music-frame" width="200" height="200" title="Mahmoud El Esseily background music" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <main class="invite">
-    <header class="topbar"><span class="monogram" lang="ar" dir="rtl">ك <i>✦</i> ن</span><span class="edition">KARIM &amp; NADA · 24 DECEMBER 2026</span></header>
+    <header class="topbar"><span class="monogram" lang="ar" dir="rtl">ك <i>✦</i> ن</span><button id="music-toggle" class="music-toggle" type="button" aria-label="Play background music" aria-pressed="false"><span aria-hidden="true">♫</span><span id="music-label">PLAY MUSIC</span></button><span class="edition">KARIM &amp; NADA · 24 DECEMBER 2026</span></header>
     <nav class="progress" aria-label="Invitation slides">
       <button class="dot active" aria-label="Introduction" data-slide="0"></button><button class="dot" aria-label="Blessing" data-slide="1"></button><button class="dot" aria-label="Invitation" data-slide="2"></button><button class="dot" aria-label="Venue" data-slide="3"></button>
     </nav>
@@ -71,6 +72,6 @@
     </section>
     <footer class="controls"><button id="prev" aria-label="Previous slide">←</button><span id="slide-count">01 <i>/</i> 04</span><button id="next" aria-label="Next slide">→</button></footer>
   </main>
-  <script src="script.js?v=20261214-3"></script>
+  <script src="script.js?v=20261214-4"></script>
 </body>
 </html>
