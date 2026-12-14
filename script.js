@@ -2,6 +2,7 @@
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IOS = document.documentElement.classList.contains('ios');   // set in <head>
   const body = document.body;
   const fx = $('#fx');
   const gate = $('#gate');
@@ -32,6 +33,7 @@
 
   function hearts(n = 16) {
     if (reduce) n = Math.min(n, 4);
+    else if (IOS) n = Math.ceil(n * 0.6);   // lighter on iPhone
     const H = innerHeight;
     for (let i = 0; i < n; i++) {
       spawn('h', {
@@ -68,7 +70,7 @@
   function startPetals() {
     if (reduce) return;
     const box = $('#petals');
-    const n = innerWidth < 600 ? 10 : 16;
+    const n = IOS ? 6 : innerWidth < 600 ? 10 : 16;
     for (let i = 0; i < n; i++) {
       const p = document.createElement('i');
       p.className = 'petal';
@@ -127,9 +129,14 @@
      so scrolling by hand works as usual ---------- */
   const STEP = 5000;
   let autoTimer;
+  let touching = false;
+  addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  addEventListener('touchend', () => { touching = false; }, { passive: true });
+  addEventListener('touchcancel', () => { touching = false; }, { passive: true });
   function autoNext() {
     clearTimeout(autoTimer);
     autoTimer = setTimeout(() => {
+      if (touching) return autoNext();
       if (active < secs.length - 1) { go(active + 1); autoNext(); }
     }, STEP);
   }
@@ -146,7 +153,7 @@
   const bg = $('.bg');
   let ticking = false;
   addEventListener('scroll', () => {
-    if (ticking || reduce) return;
+    if (ticking || reduce || IOS) return;   // a moving blurred photo is too heavy for Safari
     ticking = true;
     requestAnimationFrame(() => {
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -169,6 +176,7 @@
   let verified = false;  // the song itself is running, not an ad
   let lastT = -1;
   let lastFix = 0;
+  let lastVol = -1;
 
   /* show "tap to open" once the song is ready, or after a few seconds anyway */
   const showTapHint = () => gate.classList.add('ready');
@@ -218,7 +226,8 @@
     if (warming && verified && !playing) { warming = false; player.pauseVideo(); showTapHint(); return; }
     if (!playing || !verified) return;
     if (player.isMuted()) player.unMute();
-    player.setVolume(Math.round(Math.max(0, Math.min(1, (CLIP_END - t) / FADE_OUT)) * 100));
+    const vol = Math.round(Math.max(0, Math.min(1, (CLIP_END - t) / FADE_OUT)) * 100);
+    if (vol !== lastVol) { player.setVolume(vol); lastVol = vol; }
   }
 
   function startClip(fromTop) {
@@ -229,6 +238,7 @@
       if (t >= CLIP_END - 0.2 || (fromTop && t > CLIP_START + 1.5)) player.seekTo(CLIP_START, true);
       player.unMute();
       player.setVolume(100);
+      lastVol = 100;
     } else {
       /* not confirmed yet (still loading, or an ad): play muted, sound comes on with the song */
       player.mute();
