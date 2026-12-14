@@ -50,9 +50,9 @@ slideFrame.addEventListener('pointerup',e=>{
   const dx=e.clientX-gestureStart.x;
   const dy=e.clientY-gestureStart.y;
   gestureStart=null;
-  if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.15){
+  if(Math.abs(dy)>46&&Math.abs(dy)>Math.abs(dx)*1.15){
     suppressTapUntil=Date.now()+800;
-    show(current+(dx<0?1:-1));
+    show(current+(dy<0?1:-1));
   }
 },{passive:true});
 slideFrame.addEventListener('pointercancel',()=>{gestureStart=null},{passive:true});
