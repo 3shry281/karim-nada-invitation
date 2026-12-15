@@ -177,6 +177,9 @@
   let lastT = -1;
   let lastFix = 0;
   let lastVol = -1;
+  let frozenSince = 0;    // PLAYING but the song's time is not moving (an ad?)
+  let adSuspect = false;
+  let stuckSince = 0;     // the song should play but the player is not playing
 
   /* show "tap to open" once the song is ready, or after a few seconds anyway */
   const showTapHint = () => gate.classList.add('ready');
@@ -207,45 +210,75 @@
   if (window.YT && YT.loaded) initPlayer();
   else window.onYouTubeIframeAPIReady = initPlayer;
 
-  /* YouTube may put an ad before a video. The player stays muted until the song's own time
-     is seen moving inside the clip, so an ad, if one comes, plays silently and is never heard.
+  /* YouTube may put an ad before a video. Sound only stays on while the song's own time is
+     moving inside the clip; an ad (its own time, or the song's time frozen) is muted.
      The clip loops before the video's end, so nothing plays after it either. */
+  const inClipAt = t => t >= CLIP_START - 1.5 && t < CLIP_END + 1;
   function watchTick() {
+    const now = Date.now();
     const t = player.getCurrentTime() || 0;
-    const running = player.getPlayerState() === YT.PlayerState.PLAYING;
-    const inClip = t >= CLIP_START - 1.5 && t < CLIP_END + 1;
-    if (running && inClip && lastT >= 0 && t > lastT + 0.02) verified = true;
+    const state = player.getPlayerState();
+    const running = state === YT.PlayerState.PLAYING;
+    const inClip = inClipAt(t);
+    const moving = running && inClip && lastT >= 0 && t > lastT + 0.02;
+    if (moving) { verified = true; adSuspect = false; frozenSince = 0; }
+    else if (running && inClip) {
+      if (!frozenSince) frozenSince = now;
+      if (now - frozenSince > 1200 && !adSuspect) { adSuspect = true; player.mute(); }
+    } else frozenSince = 0;
     lastT = t;
     if (running && !inClip) {               // an ad, or the video ran past the clip
       verified = false;
       player.mute();
-      if (Date.now() - lastFix > 1000) { player.seekTo(CLIP_START, true); lastFix = Date.now(); }
+      if (now - lastFix > 1000) { player.seekTo(CLIP_START, true); lastFix = now; }
       return;
     }
     if (t >= CLIP_END) { player.seekTo(CLIP_START, true); lastT = -1; return; }
     if (warming && verified && !playing) { warming = false; player.pauseVideo(); showTapHint(); return; }
-    if (!playing || !verified) return;
+    if (!playing) { stuckSince = 0; return; }
+
+    /* the song should be playing: if the phone stopped it or it hangs, start it again */
+    if (!running && !document.hidden) {
+      if (!stuckSince) stuckSince = now;
+      const buffering = state === YT.PlayerState.BUFFERING;
+      if (now - stuckSince > (buffering ? 7000 : 2000)) {   // loading a loop takes ~2 s: leave that be
+        stuckSince = now;
+        if (buffering) player.seekTo(Math.max(CLIP_START, Math.min(t, CLIP_END - 2)), true);
+        player.playVideo();
+      }
+    } else stuckSince = 0;
+
+    if (!verified || adSuspect) return;
     if (player.isMuted()) player.unMute();
     const vol = Math.round(Math.max(0, Math.min(1, (CLIP_END - t) / FADE_OUT)) * 100);
     if (vol !== lastVol) { player.setVolume(vol); lastVol = vol; }
   }
 
+  /* called inside the guest's tap. Phones (iPhones above all) only allow sound to start inside
+     a tap, so unmute here whenever the player sits on the song, even if it is still loading. */
   function startClip(fromTop) {
     const t = player.getCurrentTime() || 0;
     warming = false;
-    if (verified) {
-      /* the song is loaded and held at its start: just resume it with sound */
-      if (t >= CLIP_END - 0.2 || (fromTop && t > CLIP_START + 1.5)) player.seekTo(CLIP_START, true);
+    if (verified && (t >= CLIP_END - 0.2 || (fromTop && t > CLIP_START + 1.5))) player.seekTo(CLIP_START, true);
+    if (!verified && !inClipAt(t)) player.seekTo(CLIP_START, true);
+    if (inClipAt(t) && !adSuspect) {
       player.unMute();
       player.setVolume(100);
       lastVol = 100;
-    } else {
-      /* not confirmed yet (still loading, or an ad): play muted, sound comes on with the song */
-      player.mute();
-      if (t < CLIP_START - 1.5 || t > CLIP_END) player.seekTo(CLIP_START, true);
-    }
+    } else player.mute();                 // looks like an ad: sound comes on with the song
     player.playVideo();
   }
+  /* if a phone kept the song muted or stopped, try again on the guest's next touch */
+  ['touchend', 'click'].forEach(type => addEventListener(type, e => {
+    if (!ready || !playing || e.target.closest('#music')) return;
+    const st = player.getPlayerState();
+    const t = player.getCurrentTime() || 0;
+    if (!inClipAt(t) || adSuspect) return;
+    if (player.isMuted() || (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING)) {
+      player.unMute();
+      player.playVideo();
+    }
+  }, { capture: true, passive: true }));
   function music(on, fromTop) {
     playing = on;
     if (ready) {
