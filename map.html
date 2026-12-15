@@ -40,6 +40,18 @@
       box-shadow: 0 14px 28px -12px rgba(110, 76, 28, .8);
     }
     .open:active { transform: translateX(-50%) scale(.96); }
+    .status {
+      position: absolute; z-index: 2; left: 50%; bottom: calc(104px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; margin: 0;
+      padding: 9px 16px; border-radius: 14px; font: 15px/1.5 'Amiri', serif; color: #6b4a39; text-align: center;
+      background: rgba(255, 251, 244, .96); border: 1px solid rgba(180, 138, 67, .4);
+      box-shadow: 0 10px 24px -14px rgba(90, 60, 30, .7);
+    }
+    .status[hidden], .status button[hidden] { display: none; }
+    .status button {
+      flex: none; padding: 7px 13px; border: 0; border-radius: 999px; cursor: pointer;
+      font: 700 13px/1 'Amiri', serif; color: #fffaf0; background: #b48a43;
+    }
   </style>
 </head>
 <body>
@@ -57,18 +69,58 @@
   <main>
     <iframe title="Gardenia Plaza on Google Maps" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2600!2d31.4006619!3d30.0801908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145817e367028771%3A0x4c8d4d2612675ff4!2sGardenia%20Plaza!5e0!3m2!1sen!2seg!4v1765800000000!5m2!1sen!2seg"></iframe>
-    <a class="open" id="open-app" href="https://maps.app.goo.gl/JCUQvAyWs85pJiWb6">OPEN IN GOOGLE MAPS <span aria-hidden="true">↗</span></a>
+    <p class="status" id="status" lang="ar" dir="rtl" role="status"><span id="status-text">بنحدد مكانك عشان نطلعلك الطريق…</span><button type="button" id="retry" hidden>حاول تاني</button></p>
+    <a class="open" id="open-app" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gardenia%20Plaza%2C%20Nasr%20City&amp;destination_place_id=ChIJcYcCZ-MXWBQR9F9nEiZNjUw&amp;travelmode=driving"><span id="open-label">GET DIRECTIONS</span> <span aria-hidden="true">↗</span></a>
   </main>
   <script>
     /* back: return to the invitation where it was, if we came from it */
     document.querySelector('.back').addEventListener('click', e => {
       if (history.length > 1 && document.referrer.indexOf(location.host) !== -1) { e.preventDefault(); history.back(); }
     });
-    /* on Android name the Google Maps app; without it, Google Maps opens on the web */
-    if (/Android/i.test(navigator.userAgent)) {
-      const web = 'https://www.google.com/maps/search/?api=1&query=Gardenia%20Plaza%2C%20Nasr%20City&query_place_id=ChIJcYcCZ-MXWBQR9F9nEiZNjUw';
-      document.getElementById('open-app').href = 'intent://maps.app.goo.gl/JCUQvAyWs85pJiWb6#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+    /* the route: this page finds where the guest is and draws the road to the hall right here,
+       so it works even where a phone will not hand a link to the Maps app */
+    const VENUE = '30.0801908,31.4006619';
+    const DEST = 'destination=Gardenia%20Plaza%2C%20Nasr%20City&destination_place_id=ChIJcYcCZ-MXWBQR9F9nEiZNjUw&travelmode=driving';
+    const frame = document.querySelector('iframe');
+    const open = document.getElementById('open-app');
+    const status = document.getElementById('status');
+    const statusText = document.getElementById('status-text');
+    const retry = document.getElementById('retry');
+    const android = /Android/i.test(navigator.userAgent);
+
+    /* the Google Maps button: the app starts the route from the guest's own location;
+       where the app does not open, Google Maps on the web gets the start point from us */
+    function setOpen(origin) {
+      const web = 'https://www.google.com/maps/dir/?api=1&' + (origin ? 'origin=' + origin + '&' : '') + DEST;
+      open.href = android
+        ? 'intent://www.google.com/maps/dir/?api=1&' + DEST + '#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
+        : web;
     }
+    function say(text, canRetry) {
+      status.hidden = false;
+      statusText.textContent = text;
+      retry.hidden = !canRetry;
+    }
+    function locate() {
+      if (!navigator.geolocation) { say('دوس GET DIRECTIONS والطريق هيظهرلك في جوجل مابس', false); return; }
+      say('بنحدد مكانك عشان نطلعلك الطريق…', false);
+      navigator.geolocation.getCurrentPosition(pos => {
+        const origin = pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6);
+        frame.title = 'The route to Gardenia Plaza on Google Maps';
+        frame.src = 'https://maps.google.com/maps?saddr=' + origin + '&daddr=' + VENUE + '&hl=ar&output=embed';
+        setOpen(origin);
+        document.getElementById('open-label').textContent = 'START IN GOOGLE MAPS';
+        say('ده الطريق من مكانك للقاعة 🤍', false);
+        setTimeout(() => { status.hidden = true; }, 4000);
+      }, err => {
+        say(err.code === 1
+          ? 'اسمح بالوصول للموقع عشان يظهرلك الطريق'
+          : 'شغّل اللوكيشن في الموبايل وحاول تاني', true);
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    }
+    retry.addEventListener('click', locate);
+    setOpen('');
+    locate();
   </script>
 </body>
 </html>
